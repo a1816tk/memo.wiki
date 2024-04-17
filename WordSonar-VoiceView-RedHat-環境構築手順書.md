@@ -58,4 +58,29 @@ systemctl enable podman.socket
 # podman.socketの起動
 systemctl start podman.socket
 ```
-## 仮想環境構築
+## WSVV環境構築
+
+### 1.ターゲット環境でパッケージを展開
+```bash
+cd /wordsonar/　#あくまで一例環境で適切なフォルダを設定すること
+tar -zxvf WordSonarPackage_1_0.tar.gz
+```
+### 2.パッケージをDockerイメージへ登録
+システムのバージョンが上がっていない場合や、それぞれのサーバーの個別のアップデート場合などは、該当のタグだけの処理で可能。その場合は以降の手順を該当タグについて行い、すべてのタグについて行う必要はない。
+```bash
+docker load -i wsvv-app.tar
+docker load -i wsvv-ce_api.tar
+docker load -i wsvv-postgres.tar 
+docker load -i wsvv-redis.tar 
+docker load -i wsvv-task_queue.tar 
+docker load -i wsvv-web.tar
+```
+
+sudo docker compose -f docker-compose_aws_va.yml up -d --build
+
+
+sudo docker compose -f docker-compose_aws_redhat.yml up -d
+
+podman-compose -f docker-compose_aws_redhat.yml up -d
+
+sudo docker compose down --remove-orphans
