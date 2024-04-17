@@ -20,3 +20,5 @@ sudo yum module install -y container-tools
 ```bash
 podman --version
 ```
+![スクリーンショット 2024-04-17 17 53 55](https://github.com/a1816tk/memo/assets/38380572/b642a04b-ce3e-445c-9748-3e4cd48f4adf)
+
