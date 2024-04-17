@@ -21,5 +21,14 @@ sudo yum module install -y container-tools
 podman --version
 ```
 ![スクリーンショット 2024-04-17 17 53 55](https://github.com/a1816tk/memo/assets/38380572/b642a04b-ce3e-445c-9748-3e4cd48f4adf)
-![スクリーンショット 2024-04-17 18 24 36](https://github.com/a1816tk/memo/assets/38380572/5ed49eef-e70c-4609-b188-4263e38d07c0)
 
+
+#### podman-dockerパッケージのインストール
+```bash
+sudo yum install -y podman-docker
+```
+### Dockerのバージョンを確認する
+```bash
+docker --version
+```
+![スクリーンショット 2024-04-17 18 24 36](https://github.com/a1816tk/memo/assets/38380572/5ed49eef-e70c-4609-b188-4263e38d07c0)
