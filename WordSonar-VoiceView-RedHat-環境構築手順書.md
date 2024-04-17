@@ -5,7 +5,7 @@
 * 環境構築には、インターネットよりのソフトウェアがダウンロード可能な環境を想定している
 
 ### 想定作業時間	
-8Hの想定。
+12Hの想定。
 
 ## 仮想環境構築
 RedHat8.4は仮想環境のDockerがサポートされていない。
@@ -32,3 +32,30 @@ sudo yum install -y podman-docker
 docker --version
 ```
 ![スクリーンショット 2024-04-17 18 24 36](https://github.com/a1816tk/memo/assets/38380572/5ed49eef-e70c-4609-b188-4263e38d07c0)
+
+### docker-composeのインストール
+```bash
+sudo curl -L "https://github.com/docker/compose/releases/download/1.29.2/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
+sudo chmod +x /usr/local/bin/docker-compose
+sudo ln -s /usr/local/bin/docker-compose /usr/bin/docker-compose
+```
+
+### バージョンを確認する
+```bash
+docker-compose version
+```
+
+### コンテナ名でコンテナ間通信用Plugin導入
+```bash
+sudo yum install podman-plugins
+```
+
+### Podman の常時起動設定
+```bash
+sudo su -
+# podman.socketの自動起動設定
+systemctl enable podman.socket
+# podman.socketの起動
+systemctl start podman.socket
+```
+## 仮想環境構築
