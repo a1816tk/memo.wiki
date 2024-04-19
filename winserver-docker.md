@@ -3,3 +3,8 @@ Invoke-WebRequest "https://download.docker.com/components/engine/windows-server/
 Expand-Archive docker.zip -DestinationPath $env:ProgramFiles
 $env:path += ";C:\Program Files\docker"
 ```
+
+
+tar -zxvf WordSonarPackage_1_0.tar.gz
+tar -zxvf WordSonarPackage_1_2.tar.gz
+tar -zxvf WordSonarPackage_redhat.tar.gz
