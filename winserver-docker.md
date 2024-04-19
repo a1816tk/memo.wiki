@@ -4,7 +4,8 @@ Expand-Archive docker.zip -DestinationPath $env:ProgramFiles
 $env:path += ";C:\Program Files\docker"
 ```
 
-
+```bash
 tar -zxvf WordSonarPackage_1_0.tar.gz
 tar -zxvf WordSonarPackage_1_2.tar.gz
 tar -zxvf WordSonarPackage_redhat.tar.gz
+```
