@@ -12,3 +12,16 @@ tar -zxvf WordSonarPackage_redhat.tar.gz
 
 Invoke-WebRequest -UseBasicParsing "https://raw.githubusercontent.com/microsoft/Windows-Containers/Main/helpful_tools/Install-DockerCE/install-docker-ce.ps1" -o install-docker-ce.ps1
 .\install-docker-ce.ps1
+
+Install-WindowsFeature -Name Hyper-V, Containers -IncludeManagementTools -Restart
+
+Invoke-WebRequest https://dl.bintray.com/docker-compose/master/docker-compose-Windows-x86_64.exe -UseBasicParsing -OutFile $env:ProgramFiles\docker\docker-compose.exe
+
+Invoke-WebRequest "https://github.com/docker/compose/releases/download/v2.15.1/docker-compose-Windows-x86_64.exe" -UseBasicParsing -OutFile "$env:ProgramFiles\docker\docker-compose.exe"Invoke-WebRequest "https://github.com/docker/compose/releases/download/v2.15.1/docker-compose-Windows-x86_64.exe" -UseBasicParsing -OutFile "$env:ProgramFiles\docker\docker-compose.exe"
+
+Enable Hyper-V using PowerShell
+Enable-WindowsOptionalFeature -Online -FeatureName Microsoft-Hyper-V -All
+
+Install-WindowsFeature -Name Hyper-V, Containers -IncludeManagementTools -Restart
+
+https://dl.bintray.com/docker-compose/master/docker-compose-Windows-x86_64.exe
